@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compteur de matchs vus – Top 5 ligues</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="logo">⚽ Compteur de matchs</div>
+    <div class="controls">
+      <label>
+        Équipe suivie :
+        <input id="teamInput" type="text" placeholder="ex: PSG" />
+      </label>
+      <button id="saveTeamBtn" title="Enregistrer l'équipe suivie">Enregistrer</button>
+    </div>
+  </header>
+
+  <section class="counters">
+    <div class="counter">
+      <div class="counter-label">Matchs vus (équipe suivie)</div>
+      <div id="teamCounter" class="counter-value">0</div>
+    </div>
+    <div class="counter">
+      <div class="counter-label">Matchs vus (toutes ligues)</div>
+      <div id="totalCounter" class="counter-value">0</div>
+    </div>
+  </section>
+
+  <section class="week-nav">
+    <button id="prevWeekBtn">⟵ Semaine précédente</button>
+    <div id="weekLabel"></div>
+    <button id="nextWeekBtn">Semaine suivante ⟶</button>
+  </section>
+
+  <section class="filters">
+    <label>Ligues :
+      <select id="leagueFilter" multiple size="5" title="Astuce: Ctrl/Cmd pour multi-sélection">
+        <!-- valeurs = codes competition de football-data.org -->
+        <option value="PL" selected>Premier League (PL)</option>
+        <option value="PD" selected>LaLiga (PD)</option>
+        <option value="SA" selected>Serie A (SA)</option>
+        <option value="BL1" selected>Bundesliga (BL1)</option>
+        <option value="FL1" selected>Ligue 1 (FL1)</option>
+      </select>
+    </label>
+    <label class="search">
+      Recherche équipe :
+      <input id="searchInput" type="search" placeholder="Tape le nom d’une équipe" />
+    </label>
+    <button id="refreshBtn">↻ Actualiser</button>
+  </section>
+
+  <main id="matchesRoot" class="matches"></main>
+
+  <footer class="foot">
+    <small>
+      Source API : <a href="https://www.football-data.org/" target="_blank" rel="noopener">football-data.org</a>
+      (mets ta clé dans <code>script.js</code>). Données mises en cache par semaine dans ton navigateur.
+    </small>
+  </footer>
+
+  <script src="./script.js" type="module"></script>
+</body>
+</html>
